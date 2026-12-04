@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPN Split Tunneling Explained: Pros, Risks, Setup</title>
+<meta name="description" content="VPN split tunneling explained in plain English: what it does, exclude vs include modes, the leak and kill switch trade-offs, and when to use it.">
+<link rel="canonical" href="https://bestvpns.shmor.ai/blog/vpn-split-tunneling-explained/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-04"><meta property="article:modified_time" content="2026-12-04">
+<link rel="alternate" type="application/rss+xml" title="BestVPNs Blog" href="/blog/feed.xml">
+<meta property="og:site_name" content="BestVPNs">
+<meta property="og:title" content="VPN Split Tunneling Explained: Pros, Risks, Setup">
+<meta property="og:description" content="VPN split tunneling explained in plain English: what it does, exclude vs include modes, the leak and kill switch trade-offs, and when to use it.">
+<meta property="og:url" content="https://bestvpns.shmor.ai/blog/vpn-split-tunneling-explained/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Ethernet_cable_closeup.JPG/1920px-Ethernet_cable_closeup.JPG">
+<meta property="og:image:alt" content="Close-up of an ethernet network cable">
+<link rel="preconnect" href="https://images.unsplash.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#090C12">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=e44ecd62">
+<script src="https://shmor.ai/assets/js/consent.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://bestvpns.shmor.ai/blog/vpn-split-tunneling-explained/#page","url":"https://bestvpns.shmor.ai/blog/vpn-split-tunneling-explained/","name":"VPN Split Tunneling Explained: Pros, Risks, Setup","description":"VPN split tunneling explained in plain English: what it does, exclude vs include modes, the leak and kill switch trade-offs, and when to use it.","isPartOf":{"@id":"https://bestvpns.shmor.ai/#website"},"dateModified":"2026-12-04","inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bestvpns.shmor.ai/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://bestvpns.shmor.ai/blog/"},{"@type":"ListItem","position":3,"name":"VPN split tunneling: what it does, the risks and when to use it","item":"https://bestvpns.shmor.ai/blog/vpn-split-tunneling-explained/"}]},{"@type":"BlogPosting","@id":"https://bestvpns.shmor.ai/blog/vpn-split-tunneling-explained/#post","mainEntityOfPage":{"@id":"https://bestvpns.shmor.ai/blog/vpn-split-tunneling-explained/#page"},"headline":"VPN split tunneling: what it does, the risks and when to use it","description":"VPN split tunneling explained in plain English: what it does, exclude vs include modes, the leak and kill switch trade-offs, and when to use it.","datePublished":"2026-12-04","dateModified":"2026-12-04","inLanguage":"en","image":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Ethernet_cable_closeup.JPG/1920px-Ethernet_cable_closeup.JPG","keywords":"vpn split tunneling, what is split tunneling, split tunnelling explained, split tunneling vpn pros and cons, split tunneling kill switch, is split tunneling safe, how to use split tunneling, exclude apps from vpn, vpn include mode inverse split tunneling, split tunneling leak","author":{"@type":"Organization","name":"BestVPNs editorial team","url":"https://bestvpns.shmor.ai/"},"publisher":{"@type":"Organization","name":"BestVPNs","url":"https://bestvpns.shmor.ai/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is split tunneling on a VPN?","acceptedAnswer":{"@type":"Answer","text":"It is a feature that lets you choose which apps, websites or addresses use the VPN and which use your normal internet connection."}},{"@type":"Question","name":"Is split tunneling safe?","acceptedAnswer":{"@type":"Answer","text":"It is safe to use for specific apps that you accept leaving unprotected, but those apps show your real IP address and are not covered by the VPN. Keep the list short and test for leaks."}},{"@type":"Question","name":"Can I use split tunneling with a kill switch?","acceptedAnswer":{"@type":"Answer","text":"It depends on the provider and system. Proton VPN says most platforms do not support both together, with Windows as an exception. Check your provider's documentation."}},{"@type":"Question","name":"Does split tunneling work on iPhone?","acceptedAnswer":{"@type":"Answer","text":"Support varies. Mullvad lists iOS and iPadOS as unsupported, while Android is supported by several providers. Check your VPN's help pages."}}]}]}</script>
+</head>
+<!-- BestVPNs design. tools/build.js fills each double-brace placeholder: head, nav, main, footer_nav, site_name, year, body_class. -->
+<body class="page page-blog">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <div class="brand-wrap">
+      <a class="brand" href="/" aria-label="BestVPNs home">
+        <svg class="bv-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#141A24"/>
+          <path d="M20 7.5l10 3.8v7.6c0 6.6-4.2 11.2-10 13.6-5.8-2.4-10-7-10-13.6v-7.6z" fill="none" stroke="#A3E635" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="20" cy="18" r="2.8" fill="#A3E635"/>
+          <path d="M18.7 19.6h2.6l.9 5.6h-4.4z" fill="#A3E635"/>
+        </svg>
+        <span class="bv-word">Best<b>VPNs</b></span>
+      </a>
+      <a class="by" href="https://shmor.ai/">by Shmor.ai</a>
+    </div>
+    <nav class="nav" data-nav aria-label="Main"><a href="/best-vpn/">VPN checklist</a><a href="/vpn-for-streaming/">Streaming</a><a href="/no-logs-vpn/">Privacy</a><a href="/vpn-for-travel/">Travel</a><a href="/free-vpn/">Free VPNs</a><a href="/what-is-a-vpn/">VPN basics</a><a href="/blog/">Blog</a></nav>
+    <a class="head-cta" href="/best-vpn/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>VPN checklist</a>
+    <button class="menu" data-menu aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+<div class="aff-top" role="note"><div class="wrap"><p>BestVPNs is free to use. Some links on this site are affiliate links: if you buy or sign up through them, we may earn a commission at no extra cost to you. <a href="https://shmor.ai/affiliate-disclosure/">How we make money</a></p></div></div>
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li aria-current="page">VPN split tunneling: what it does, the risks and when to use it</li></ol></nav>
+<section class="hero hero-page has-img"><img class="hero-img" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Ethernet_cable_closeup.JPG/1920px-Ethernet_cable_closeup.JPG" sizes="100vw" alt="Close-up of an ethernet network cable" fetchpriority="high" decoding="async"><div class="wrap">
+  <p class="eyebrow">VPN features · Explained</p>
+  <h1>VPN split tunneling: what it does, the risks and when to use it</h1>
+  <p class="lede">Split tunneling lets you choose which apps or sites use your VPN and which use your normal internet connection. It can fix everyday annoyances, like a banking app that blocks VPN traffic, but every app you exclude also loses the VPN's protection. Here is how it works, what two VPN providers' own help pages warn about, and a simple way to decide when it is worth using.</p>
+  <p class="post-byline">By the BestVPNs editorial team · <time datetime="2026-12-04">4 December 2026</time> · 3 min read</p>
+  
+  
+</div><p class="photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Ethernet_cable_closeup.JPG?utm_source=shmor&utm_medium=referral" rel="nofollow noopener" target="_blank">Dmitry &quot;EthernetCable&quot; Bulatović / CC BY-SA 3.0</a></p></section>
+
+
+
+<section class="content"><div class="wrap content-grid"><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#what-is-vpn-split-tunneling">What is VPN split tunneling?</a></li><li><a href="#exclude-mode-vs-include-mode">Exclude mode vs include mode</a></li><li><a href="#when-split-tunneling-helps">When split tunneling helps</a></li><li><a href="#the-privacy-trade-offs-to-know-about">The privacy trade-offs to know about</a></li><li><a href="#how-to-set-it-up-safely">How to set it up safely</a></li></ol></nav><article class="prose">
+    <h2 id="what-is-vpn-split-tunneling">What is VPN split tunneling?</h2>
+    <p>Normally a VPN sends all your device's internet traffic through an encrypted tunnel to the VPN server (a "full tunnel"). Split tunneling changes that: Proton VPN describes it as letting you route <strong>some connections through the VPN tunnel while excluding others</strong>. Mullvad puts it more bluntly: it lets you exclude apps from the VPN so they use your regular internet connection and your own IP address.</p><p>If you are new to the basics, start with <a href=\"/what-is-a-vpn/\">what a VPN is</a> and our <a href=\"/vpn-features-explained/\">guide to VPN features</a>.</p>
+    <h2 id="exclude-mode-vs-include-mode">Exclude mode vs include mode</h2>
+    <p>Providers use different names, but there are two ways to set it up. Proton VPN calls them <strong>exclude mode</strong> (listed apps or addresses stay outside the tunnel, the default) and <strong>include mode</strong> (only listed apps or addresses go through the tunnel; on Android it is labelled \"inverse mode\"). Which you pick depends on what is easier to list:</p><ul><li><strong>Exclude mode</strong> suits \"VPN for everything except a few apps\", such as a banking app or a local streaming service that refuses VPN connections.</li><li><strong>Include mode</strong> suits \"only protect one or two apps\", such as a torrent client or a browser.</li></ul><p>Mullvad says it prefers that a VPN be used by default and not by exception, which is a good rule of thumb for privacy: the more you exclude, the less the VPN does.</p>
+    <h2 id="when-split-tunneling-helps">When split tunneling helps</h2>
+    <ul><li><strong>Apps that block VPNs.</strong> Some banking, payment or work apps reject VPN connections, so you exclude just those.</li><li><strong>Local devices and services.</strong> A printer, smart-home hub or media server on your home network can be easier to reach when it is outside the tunnel.</li><li><strong>Speed-sensitive tasks.</strong> Games or large downloads you do not need protected can use your normal connection, though results vary and we have not tested speeds.</li><li><strong>One protected app on a shared device.</strong> Include mode keeps everything else on your ordinary connection.</li></ul><p>Remember that using a VPN to get around other services' rules can break their terms; see our <a href=\"/vpn-for-streaming/\">VPN for streaming</a> guide.</p>
+    <h2 id="the-privacy-trade-offs-to-know-about">The privacy trade-offs to know about</h2>
+    <p>Mullvad's help page is direct about the cost: traffic in excluded apps does not go through the VPN and <strong>your own IP address will be exposed</strong>. Other points from its documentation worth knowing:</p><ul><li>Excluding one app can unintentionally exclude others, for example a browser launched from an excluded media server.</li><li>Some apps cannot be excluded, and support differs by system (on macOS, Safari cannot be excluded; iOS and iPadOS are listed as unsupported).</li><li>On Android, excluded apps stop working if the app's \"block connections without VPN\" option is on.</li></ul><p>Proton VPN adds that on most platforms split tunneling is not compatible with its kill switch, so you must turn the kill switch off, with Windows as the exception. If the VPN drops, an app that is meant to be protected could then fall back to your normal connection. Read our <a href=\"/blog/vpn-kill-switch-explained/\">kill switch guide</a> to see why that matters, and rerun a <a href=\"/blog/vpn-leak-test/\">VPN leak test</a> after you change settings.</p>
+    <h2 id="how-to-set-it-up-safely">How to set it up safely</h2>
+    <ol><li><strong>Start with everything inside the tunnel</strong> and only exclude an app when something actually breaks.</li><li><strong>Keep the exclusion list short</strong> and check it every few months.</li><li><strong>Know your platform's limits.</strong> Proton VPN, for instance, calls macOS split tunneling \"experimental\" and says it does not work with WebKit-based apps such as Safari. Changes often only apply after you reconnect.</li><li><strong>Test it.</strong> Visit an IP-check page in an excluded and an included app to confirm which shows your real address.</li><li><strong>Check DNS.</strong> Mullvad notes that its excluded apps still use the VPN server's DNS, but this differs by provider, so ask or test.</li></ol><p>Split tunneling is usually a paid or app-specific feature, and support differs between <a href=\"/vpn-for-windows-mac/\">Windows and Mac</a> and <a href=\"/vpn-for-iphone-android/\">iPhone and Android</a>, so check the provider's help pages before you subscribe.</p>
+    <p class="updated">Last updated: 4 December 2026</p>
+  </article></div></section>
+<section class="faq"><div class="wrap"><h2>Frequently asked questions</h2>
+    <details><summary>What is split tunneling on a VPN?</summary><div>It is a feature that lets you choose which apps, websites or addresses use the VPN and which use your normal internet connection.</div></details>
+    <details><summary>Is split tunneling safe?</summary><div>It is safe to use for specific apps that you accept leaving unprotected, but those apps show your real IP address and are not covered by the VPN. Keep the list short and test for leaks.</div></details>
+    <details><summary>Can I use split tunneling with a kill switch?</summary><div>It depends on the provider and system. Proton VPN says most platforms do not support both together, with Windows as an exception. Check your provider's documentation.</div></details>
+    <details><summary>Does split tunneling work on iPhone?</summary><div>Support varies. Mullvad lists iOS and iPadOS as unsupported, while Android is supported by several providers. Check your VPN's help pages.</div></details></div></section>
+<section class="sources"><div class="wrap"><h2>Sources and official links</h2><ul><li><a href="https://mullvad.net/en/help/split-tunneling-with-the-mullvad-app" rel="noopener" target="_blank">Mullvad: Split tunneling with the Mullvad app</a></li><li><a href="https://protonvpn.com/support/protonvpn-split-tunneling/" rel="noopener" target="_blank">Proton VPN support: Split tunneling</a></li></ul></div></section>
+<section class="related"><div class="wrap"><h2>Keep exploring</h2><div class="grid">
+    <a class="card has-img" href="/vpn-features-explained/"><img class="card-img" src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&amp;h=360&amp;fit=crop&amp;q=70&amp;auto=format" srcset="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=400&amp;h=240&amp;fit=crop&amp;q=70&amp;auto=format 400w, https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&amp;h=360&amp;fit=crop&amp;q=70&amp;auto=format 600w, https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=900&amp;h=540&amp;fit=crop&amp;q=70&amp;auto=format 900w" sizes="(max-width: 640px) 100vw, 380px" width="600" height="360" alt="Close-up of a blue network cable" loading="lazy" decoding="async"><h3>VPN features explained in plain English</h3><p>Kill switch, split tunnelling, protocols, multi-hop, obfuscation and dedicated IPs in plain English.</p><span class="cta">Explore →</span></a>
+    <a class="card has-img" href="/blog/vpn-kill-switch-explained/"><img class="card-img" src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&amp;h=360&amp;fit=crop&amp;q=70&amp;auto=format" srcset="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=400&amp;h=240&amp;fit=crop&amp;q=70&amp;auto=format 400w, https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&amp;h=360&amp;fit=crop&amp;q=70&amp;auto=format 600w, https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=900&amp;h=540&amp;fit=crop&amp;q=70&amp;auto=format 900w" sizes="(max-width: 640px) 100vw, 380px" width="600" height="360" alt="Close-up of a blue network cable" loading="lazy" decoding="async"><h3>VPN kill switch explained: what it does and whether you need one</h3><p>What a VPN kill switch is, why it matters and how to check yours works.</p><span class="cta">Explore →</span></a></div></div></section>
+
+<section class="cta-band"><div class="wrap"><h2>Search BestVPNs</h2><form class="search search-lg" action="/search/" role="search">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+  <input name="q" type="search" placeholder="Try “VPN for Netflix abroad” or “kill switch”" aria-label="Search BestVPNs">
+  <button type="submit">Search</button>
+</form></div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div>
+        <a class="brand" href="/"><span class="bv-word">Best<b>VPNs</b></span></a>
+        <p>Plain-English VPN guides for privacy, streaming, gaming and travel, for readers in the US, UK and Europe. Part of the <a href="https://shmor.ai/">Shmor.ai</a> network: search more, do less.</p>
+      </div>
+      <div><h4>VPN guides</h4><ul><li><a href="/best-vpn/">VPN checklist</a></li><li><a href="/vpn-for-streaming/">Streaming</a></li><li><a href="/no-logs-vpn/">Privacy</a></li><li><a href="/vpn-for-travel/">Travel</a></li><li><a href="/free-vpn/">Free VPNs</a></li><li><a href="/what-is-a-vpn/">VPN basics</a></li><li><a href="/blog/">Blog</a></li><li><a href="/is-a-vpn-legal/">Is a VPN legal?</a></li><li><a href="/public-wifi-security/">Public Wi‑Fi security: when you need a VPN</a></li><li><a href="/vpn-features-explained/">VPN features explained in plain English</a></li><li><a href="/vpn-for-gaming/">VPNs for gaming: when they help, when they hurt</a></li><li><a href="/vpn-for-iphone-android/">VPNs for iPhone and Android</a></li><li><a href="/vpn-for-windows-mac/">VPNs for Windows, Mac and Linux</a></li><li><a href="/vpn-router-smart-tv/">VPNs on routers, smart TVs and Fire TV</a></li></ul></div>
+      <div><h4>Shmor.ai</h4><ul>
+        <li><a href="https://shmor.ai/">All Shmor marketplaces</a></li>
+        <li><a href="https://shmor.ai/#updates">Get the Shmor Weekly</a></li>
+        <li>Contact: <a href="mailto:bestvpns@shmor.ai">bestvpns@shmor.ai</a></li>
+        <li><a href="https://traveldeals.shmor.ai/">TravelDeals: holidays &amp; flights</a></li>
+        <li><a href="https://shmor.ai/about/">About Shmor</a></li>
+        <li><a href="https://shmor.ai/contact/">Contact</a></li>
+        <li><a href="https://shmor.ai/partners/">Advertise with us</a></li>
+      </ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><a href="https://shmor.ai/privacy/">Privacy policy</a></li>
+        <li><a href="https://shmor.ai/cookies/">Cookie policy</a></li>
+        <li><a href="https://shmor.ai/terms/">Terms of use</a></li>
+        <li><a href="https://shmor.ai/affiliate-disclosure/">How we make money</a></li>
+      </ul></div>
+    </div>
+    <p class="disclosure">BestVPNs is a free comparison and guide service, not a VPN provider: you subscribe directly with the provider, under their terms. Some links are affiliate links, so we may earn a commission at no extra cost to you. Prices, features and server locations are set by providers and can change. A VPN does not make you anonymous and does not make illegal activity legal.</p>
+    <p class="disclosure">© 2025–2026 Shmor.ai™. All rights reserved. BestVPNs™ and Shmor.ai™ are trademarks of Shmor.ai. Brand names shown belong to their respective owners.</p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

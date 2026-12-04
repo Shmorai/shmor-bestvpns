@@ -62,7 +62,7 @@
   "related": [
     "best-vpn",
     "blog/wireguard-vs-openvpn",
-    "blog/vpn-leak-test",
+    "blog/vpn-split-tunneling-explained",
     "no-logs-vpn",
     "blog/vpn-kill-switch-explained"
   ]

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-13",
+  "updated": "2026-12-04",
   "slug": "vpn-for-windows-mac",
   "title": "VPN for Windows & Mac: Setup Guide for PC and Laptop",
   "description": "Using a VPN on Windows, Mac and Linux: apps vs built-in settings, kill switches, browser extensions, sharing a VPN with a console and common fixes.",
@@ -38,6 +38,10 @@
     {
       "h2": "Common problems and fixes",
       "html": "<ul><li><strong>Won’t connect:</strong> try another server or protocol, check your firewall or antivirus, and update the app.</li>\n<li><strong>Slow speeds:</strong> try a closer server and WireGuard; compare with a speed test without the VPN.</li>\n<li><strong>Sites blocking you:</strong> some sites block VPN IP addresses; try another server or split tunnelling.</li>\n<li><strong>Work laptop:</strong> follow your employer’s IT policy. Installing another VPN may conflict with the company VPN.</li></ul>"
+    },
+    {
+      "h2": "Split tunneling on Windows and Mac: what the providers say",
+      "html": "<p>Split tunneling support is not the same on both systems. Proton VPN's support page says Windows supports both exclude and include modes for apps and IP addresses, while macOS is \"currently an experimental feature\" that can only exclude apps and needs a particular protocol (WireGuard or Stealth rather than IKEv2). It also says split tunneling does not currently work with WebKit-based apps such as Safari on macOS. Mullvad's help page likewise lists Safari as something that cannot be excluded on macOS, and says Windows Store apps cannot be excluded on Windows.</p><p>Excluded apps use your normal connection and show your real IP address, so keep exclusions to a minimum and see our <a href=\"/blog/vpn-split-tunneling-explained/\">split tunneling guide</a> for the trade-offs. Features and limits change with app updates, so check your provider's own help pages before relying on them.</p>"
     }
   ],
   "faqs": [
@@ -52,12 +56,31 @@
     {
       "q": "Can I share my laptop’s VPN with a games console?",
       "a": "Yes. Windows and macOS can share an internet connection over Ethernet or Wi‑Fi, so a console can use the laptop’s VPN connection. A VPN router is a simpler long-term option."
+    },
+    {
+      "q": "Does split tunneling work on a Mac?",
+      "a": "It depends on the VPN. Proton VPN describes macOS split tunneling as experimental and exclude-only, and both Proton VPN and Mullvad note limits with Safari. Check your provider's help pages."
+    },
+    {
+      "q": "Can I exclude Windows Store apps from my VPN?",
+      "a": "Mullvad says Windows Store apps cannot be excluded in its app. Other VPNs may differ, so check the documentation of the one you use."
     }
   ],
   "related": [
     "vpn-features-explained",
     "vpn-for-gaming",
     "vpn-router-smart-tv",
-    "best-vpn"
+    "best-vpn",
+    "blog/vpn-split-tunneling-explained"
+  ],
+  "sources": [
+    {
+      "title": "Mullvad: Split tunneling with the Mullvad app",
+      "url": "https://mullvad.net/en/help/split-tunneling-with-the-mullvad-app"
+    },
+    {
+      "title": "Proton VPN support: Split tunneling",
+      "url": "https://protonvpn.com/support/protonvpn-split-tunneling/"
+    }
   ]
 }

@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-07",
+  "updated": "2026-12-07",
+  "slug": "blog/what-a-vpn-does-not-protect-you-from",
+  "type": "post",
+  "title": "What a VPN Doesn't Protect You From (Scams, Malware)",
+  "description": "Does a VPN stop hackers, phishing and malware? A plain-English look at what a VPN protects, what it cannot, and the account basics the NCSC says to do first.",
+  "eyebrow": "Basics · Security",
+  "h1": "What a VPN doesn't protect you from: phishing, malware and weak passwords",
+  "intro": "A VPN encrypts the connection between your device and the VPN server and hides your real IP address from the sites you visit. That is useful on public Wi-Fi and when travelling, but it is not a shield against every online threat. Here is what a VPN does not do, and the account basics that matter more, as the UK National Cyber Security Centre (NCSC) describes them.",
+  "cardText": "A VPN is not a full security suite. What it can't stop, from phishing to weak passwords, and what to do about each.",
+  "keywords": [
+    "does a vpn protect you from hackers",
+    "does a vpn stop phishing",
+    "does a vpn protect against malware",
+    "what does a vpn not protect",
+    "is a vpn enough for security",
+    "vpn vs antivirus",
+    "vpn and password manager",
+    "vpn limitations",
+    "do i need a vpn at home",
+    "vpn privacy myths"
+  ],
+  "sections": [
+    {
+      "h2": "What a VPN actually does",
+      "html": "<p>A VPN creates an encrypted tunnel between your device and a VPN server. Your internet provider or the operator of a public network can see that you are connected to a VPN, but not the contents of your traffic, and the sites you visit see the VPN server's IP address rather than yours. Our guide to <a href=\"/what-is-a-vpn/\">what a VPN is</a> and the <a href=\"/public-wifi-security/\">public Wi-Fi guide</a> cover this in more detail. That is all a VPN is designed to do, and it does it well. The limits below are not flaws; they are simply jobs a VPN was never built for.</p>"
+    },
+    {
+      "h2": "A VPN doesn't stop phishing and scams",
+      "html": "<p>If you tap a link in a fake delivery text and type your password into a copycat page, the VPN encrypts that connection faithfully, straight to the scammer. The NCSC's advice on spotting scams is to stop, break contact and consider the language the message uses. It lists five warning signs: <strong>authority, urgency, emotion, scarcity and current events</strong>. If you have doubts, contact the organisation yourself using details from its official website, not the ones in the message. The NCSC also says to report suspicious messages, calls and websites.</p>"
+    },
+    {
+      "h2": "A VPN doesn't replace updates, antivirus or common sense",
+      "html": "<p>A VPN does not scan files and will not remove malware you download or install. Some VPN apps bundle a blocklist for known malicious domains, which can help, but that is an extra feature and varies by provider, so check what a specific app says it does in its own documentation. Keep your devices and apps updated, as the NCSC recommends installing updates promptly and turning on automatic updates where you can, and only install software from official app stores or vendors.</p>"
+    },
+    {
+      "h2": "A VPN doesn't make you anonymous",
+      "html": "<p>Logging in to Google, Facebook or your bank identifies you whatever IP address you appear to have. Cookies, browser fingerprinting and the VPN provider's own records can also tie activity to you. If privacy is the goal, read how a provider treats logs in our <a href=\"/no-logs-vpn/\">no-logs VPN guide</a> and its privacy policy, and see <a href=\"/blog/vpn-vs-tor-vs-proxy/\">VPN vs Tor vs proxy</a> for the differences.</p>"
+    },
+    {
+      "h2": "What to do first: the NCSC's five basics",
+      "html": "<p>The NCSC's top tips for staying secure online are:</p><ol><li><strong>Turn on two-step verification (2SV)</strong>, starting with your email, preferably with a passkey where it is offered.</li><li><strong>Use a password manager</strong> to create and store strong, unique passwords. A tool such as Keeper's [[link:rk54233-generator|free password generator]] can create a strong password, and managers like Keeper also store them.</li><li><strong>Install updates</strong> promptly and enable automatic updates.</li><li><strong>Back up</strong> important data regularly.</li><li><strong>Keep account recovery details current</strong> and store recovery or backup codes somewhere safe.</li></ol>\n[[button:rk54233-plans|See Keeper’s password manager plans]]\n<p>Do these before spending money on extras. A VPN is a good addition on top, not a substitute.</p>"
+    },
+    {
+      "h2": "So is a VPN still worth it?",
+      "html": "<p>For public Wi-Fi, travel and keeping your browsing away from your network operator, yes. For protection from scams and weak passwords, no. Treat it as one layer. Our <a href=\"/best-vpn/\">VPN checklist</a> explains what to look for in a provider.</p>"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does a VPN protect me from hackers?",
+      "a": "Only in one way: it encrypts traffic between your device and the VPN server, which helps on untrusted networks. It does not stop phishing, malware you install or accounts with weak passwords."
+    },
+    {
+      "q": "Does a VPN stop phishing emails and texts?",
+      "a": "No. A VPN will encrypt your connection to a phishing site just as it does to a real one. The NCSC advises stopping, breaking contact and verifying the sender through official contact details."
+    },
+    {
+      "q": "Do I still need antivirus if I have a VPN?",
+      "a": "A VPN does not scan for malware. Keep your devices updated, install apps only from official sources and check what extra protections your VPN app claims to offer."
+    },
+    {
+      "q": "Should I use a password manager and a VPN?",
+      "a": "They do different jobs. The NCSC lists a password manager and two-step verification among its top five actions; a VPN helps with network privacy."
+    }
+  ],
+  "sources": [
+    {
+      "title": "NCSC: Top tips for staying secure online",
+      "url": "https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online"
+    },
+    {
+      "title": "NCSC: Spot scams",
+      "url": "https://www.ncsc.gov.uk/collection/phishing-scams/spot-scams"
+    }
+  ],
+  "related": [
+    "what-is-a-vpn",
+    "public-wifi-security",
+    "blog/vpn-vs-tor-vs-proxy"
+  ],
+  "image": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Padlock_with_chain.jpg/1920px-Padlock_with_chain.jpg",
+    "alt": "A closed padlock fastened with a metal chain",
+    "credit": "Lacz02 / CC BY-SA 4.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Padlock_with_chain.jpg"
+  }
+}

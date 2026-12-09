@@ -1,0 +1,92 @@
+{
+  "title": "Holiday Travel Wi-Fi: Is a VPN Enough? Safety Tips",
+  "description": "Travelling this season? What a VPN does on hotel and airport Wi-Fi, what official US advice says about banking and public networks, and a simple travel setup.",
+  "eyebrow": "VPN for travel",
+  "h1": "Hotel and airport Wi-Fi on holiday: what a VPN helps with and what it doesn't",
+  "intro": "Busy airports, hotels and cafés are where many of us connect to unfamiliar Wi-Fi. A VPN can help, but it is not a cure-all, and US cyber agencies give some plain advice worth following. Here is a simple, honest travel setup for US, UK and EU travellers.",
+  "cardText": "What a VPN does on hotel and airport Wi-Fi, plus official advice on banking and public networks.",
+  "keywords": [
+    "vpn for travel",
+    "vpn hotel wifi",
+    "vpn airport wifi",
+    "public wifi vpn",
+    "is public wifi safe",
+    "vpn holiday",
+    "travel wifi security",
+    "vpn abroad",
+    "public wifi banking"
+  ],
+  "sections": [
+    {
+      "h2": "Why public Wi-Fi deserves caution",
+      "html": "<p>CISA, the US Cybersecurity and Infrastructure Security Agency, warns that open networks in places like airports and coffee shops let attackers intercept sensitive information, and advises against using them for personal business, banking or shopping. The US Federal Trade Commission (FTC) says not to assume a public Wi-Fi network is encrypted. Our guide to <a href=\"/public-wifi-security/\">public Wi-Fi security</a> goes deeper.</p>"
+    },
+    {
+      "h2": "What a VPN actually does",
+      "html": "<p>A CISA tip card describes a VPN as a \"tunnel\" through the internet that keeps your traffic unreadable to others on the same network. That helps on open hotspots. It does not make you anonymous or fix every threat, and it moves trust from the Wi-Fi provider to the VPN company. See <a href=\"/blog/what-a-vpn-does-not-protect-you-from/\">what a VPN does not protect you from</a> for the limits.</p>"
+    },
+    {
+      "h2": "Choose the VPN app carefully",
+      "html": "<p>The FTC cautions that some VPN apps don't encrypt all your traffic, and that many free apps make money from ads or from sharing information. Run through our <a href=\"/blog/vpn-app-permissions-privacy-policy-checklist/\">permissions and privacy policy checklist</a> before installing, and install and test before you leave, not at the airport gate. If you are comparing paid options, [[link:cj4837117-home|NordVPN]] is one provider we work with; the <a href=\"/best-vpn/\">VPN checklist</a> shows what to compare.</p>"
+    },
+    {
+      "h2": "A simple travel routine",
+      "html": "<ul><li><strong>Use mobile data for banking.</strong> CISA says to turn off Wi-Fi and use cellular data if you must check a balance or buy something.</li><li><strong>Confirm the network name</strong> with hotel or venue staff before you connect, as CISA advises, to avoid fake hotspots.</li><li><strong>Turn off auto-connect</strong>, so your phone doesn't join networks on its own.</li><li><strong>Switch the VPN on first</strong>, then browse, and keep apps and your operating system updated.</li><li><strong>Use strong, unique passwords</strong> and two-step login on email and bank accounts.</li></ul>[[button:cj4837117-home|See NordVPN plans]]"
+    },
+    {
+      "h2": "Check the rules where you're going",
+      "html": "<p>VPN rules differ around the world. The UK's NPSA travel guidance notes that some countries require VPN users to give law enforcement access on request, and others restrict VPN use. Read our guide on <a href=\"/is-a-vpn-legal/\">whether a VPN is legal</a> and check your destination's official travel advice before you go.</p>"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is hotel Wi-Fi safe to use?",
+      "a": "Treat it as untrusted. The FTC says not to assume public Wi-Fi is encrypted. Confirm the network name with staff, use a VPN and avoid banking on it."
+    },
+    {
+      "q": "Is a VPN or mobile data safer for banking abroad?",
+      "a": "CISA advises using your phone's cellular connection rather than public Wi-Fi for bank balances or purchases."
+    },
+    {
+      "q": "Do I need a VPN on every trip?",
+      "a": "It's optional but useful if you rely on public networks. Pick a provider before you leave and check local VPN rules."
+    }
+  ],
+  "sources": [
+    {
+      "title": "CISA: Holiday traveling with personal internet-enabled devices",
+      "url": "https://www.cisa.gov/news-events/news/holiday-traveling-personal-internet-enabled-devices"
+    },
+    {
+      "title": "CISA: Cybersecurity while traveling tip card",
+      "url": "https://www.cisa.gov/sites/default/files/publications/Cybersecurity%20While%20Traveling.pdf"
+    },
+    {
+      "title": "FTC: Public Wi-Fi networks, security tips",
+      "url": "https://consumer.ftc.gov/media/79888"
+    },
+    {
+      "title": "FTC: Shopping for a VPN app? Read this.",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2018/02/shopping-vpn-app-read"
+    },
+    {
+      "title": "NPSA: Travel security guidance",
+      "url": "https://www.npsa.gov.uk/system-information-security/secure-innovation/secure-innovation-travel-security-guidance"
+    }
+  ],
+  "date": "2026-12-09",
+  "updated": "2026-12-09",
+  "slug": "blog/vpn-for-holiday-travel-hotel-airport-wifi",
+  "type": "post",
+  "image": {
+    "src": "https://images.unsplash.com/photo-1545184180-25d471fe75eb",
+    "alt": "Man drinking coffee while using a laptop in a café",
+    "credit": "Kyle Loftus",
+    "creditUrl": "https://unsplash.com/@kyleloftusstudios"
+  },
+  "related": [
+    "vpn-for-travel",
+    "public-wifi-security",
+    "blog/what-a-vpn-does-not-protect-you-from"
+  ]
+}
